@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les réponses des invités</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/liste.css?v=1798298853"></head>
+<body><main>
+<form id="entrer"><h1>Salwa et Edouard</h1><p>Les réponses de vos invités.</p><label>Mot de passe<input type="password" name="passe" autocomplete="current-password" required></label><p class="erreur" role="alert" hidden></p><button>Voir les réponses</button></form>
+<section id="liste" hidden><header><h1 tabindex="-1">Vos invités</h1><p class="outils"><button type="button" id="maj">Actualiser</button><button type="button" id="csv">Télécharger pour Excel</button><button type="button" id="sortir">Fermer</button></p></header>
+<p class="erreur" role="alert" hidden></p>
+<div class="chiffres" id="filtres"></div><div class="details" id="totaux"></div>
+<label class="cherche">Chercher un invité<input type="search" id="q"></label>
+<ul id="gens"></ul></section>
+</main><script src="../assets/liste.js?v=1798298853"></script></body></html>
