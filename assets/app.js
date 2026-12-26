@@ -34,16 +34,16 @@
   // ---- L'enveloppe
   const env = $('#enveloppe');
   if (!location.hash && !new URLSearchParams(location.search).get('r')) {
-    env.hidden = false; main.inert = $('.dock').inert = true;
+    env.hidden = false; main.inert = $('.dock').inert = true; if ($('.aide')) $('.aide').inert = true;
     env.addEventListener('click', () => {
       if (env.classList.contains('ouverte')) return; env.classList.add('ouverte'); jouer(true);
-      setTimeout(() => { env.hidden = true; main.inert = $('.dock').inert = false; $('h1').focus({ preventScroll: true }); if (!calme) petales(14); }, calme ? 1800 : 4400);
+      setTimeout(() => { env.hidden = true; main.inert = $('.dock').inert = false; if ($('.aide')) $('.aide').inert = false; $('h1').focus({ preventScroll: true }); if (!calme) petales(14); }, calme ? 1800 : 4400);
     });
   }
   function petales(n) { const c = ['#F6B7C6', '#FBD9E0', '#E9A0B4', '#D9C3EE', '#FCE3D0']; for (let i = 0; i < n; i++) { const p = document.createElement('i'); p.className = 'petale'; p.style.cssText = `left:${Math.random() * 100}vw;background:${c[i % 5]};--dx:${Math.random() * 160 - 80}px;--r:${Math.random() * 900 - 450}deg;animation-duration:${3.5 + Math.random() * 3.5}s;animation-delay:${Math.random() * 1.5}s`; p.onanimationend = () => p.remove(); document.body.append(p); } }
 
   // ---- Le compte à rebours
-  const reb = $('.rebours'); if (reb) { const but = new Date(reb.dataset.jour + 'T00:00:00').getTime(), b = $$('b', reb), tic = () => { const s = Math.floor((but - Date.now()) / 1000); reb.hidden = s <= 0; if (s > 0) [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => b[i].textContent = v); }; tic(); setInterval(tic, 1000); }
+  const reb = $('.rebours'); if (reb) { const but = new Date(reb.dataset.jour).getTime(), b = $$('b', reb), tic = () => { const s = Math.floor((but - Date.now()) / 1000); reb.hidden = s <= 0; if (s > 0) [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => b[i].textContent = v); }; tic(); setInterval(tic, 1000); }
 
   // ---- La journée : chaque moment change le tableau
   const tm = $$('.heures button');
@@ -59,6 +59,17 @@
     if (!o) return; const p = document.getElementById('p-' + b.dataset.ouvre), f = $('iframe[data-src]', p); if (f) { f.src = f.dataset.src; delete f.dataset.src; }
     $('h3', p).focus({ preventScroll: true }); p.scrollIntoView({ block: 'start', behavior: calme ? 'auto' : 'smooth' });
   });
+
+  // ---- La bulle WhatsApp
+  const bulle = $('.bulle'), aide = $('#aide');
+  if (bulle) {
+    $$('[data-wa]').forEach(a => { const n = atob(a.dataset.wa); a.href = `https://wa.me/${n}?text=` + encodeURIComponent(`Bonjour ${a.dataset.nom}, j'ai une question sur le mariage de Salwa et Edouard.`); $('small', a).textContent = '+' + n.replace(/^(33)(\d)(\d\d)(\d\d)(\d\d)(\d\d)$/, '$1 $2 $3 $4 $5 $6'); });
+    const ouvrir = (o, f) => { aide.hidden = !o; bulle.setAttribute('aria-expanded', o); if (f) (o ? $('h2', aide) : bulle).focus({ preventScroll: true }); };
+    bulle.onclick = () => ouvrir(aide.hidden, true);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !aide.hidden) ouvrir(false, true); });
+    document.addEventListener('click', e => { if (!aide.hidden && !e.target.closest('.aide')) ouvrir(false); });
+    addEventListener('hashchange', () => ouvrir(false));
+  }
 
   // ---- La réponse
   const form = $('#rsvp'), merci = $('#merci'), err = $('.erreur'), etapes = $$('.etape', form), retour = $('[data-retour]'), champs = [['prenom', 'nom', 'email', 'tel'], ['present', 'moments'], ['menu', 'allergies', 'message']];
