@@ -1,5 +1,5 @@
 (() => {
-  const $ = s => document.querySelector(s), API = '', el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+  const $ = s => document.querySelector(s), API = 'https://script.google.com/macros/s/AKfycbxWqC9tC6bQXRy2ZOhnNXGvNkmbHOxG8d1NMjaF0c0hQoBlKDo9Y4BzGvgkizjGZex4/exec', el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
   // Le mot de passe n'est gardé que jusqu'à la fermeture de l'onglet
   const memo = { lire() { try { return sessionStorage.getItem('passe') || ''; } catch { return ''; } }, ecrire(v) { try { v ? sessionStorage.setItem('passe', v) : sessionStorage.removeItem('passe'); } catch {} } };
   let passe = '', data = null, vue = 0; const form = $('#entrer'), liste = $('#liste');
